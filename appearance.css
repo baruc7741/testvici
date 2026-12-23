@@ -1,0 +1,215 @@
+@media screen {
+  body {
+    isolation: isolate;
+    min-height: 100vh;
+  }
+  body:before,
+  #sample:before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--scene) center/cover no-repeat;
+    opacity: var(--strength);
+  }
+  #sample:before {
+    position: absolute;
+  }
+  body[data-wall="logo"]:before,
+  #sample[data-wall="logo"]:before {
+    background-size: 65% 65%;
+    background-size: min(72%, 680px) auto;
+  }
+  body[data-wall] #hero,
+  .cover {
+    background:
+      linear-gradient(90deg, #090909ef, #090909b0 36%, #09090928 78%),
+      var(--scene) center 48% / cover no-repeat,
+      #141414;
+  }
+  body[data-wall="logo"] #hero,
+  #sample[data-wall="logo"] .cover {
+    background:
+      linear-gradient(90deg, #111 18%, #1116),
+      var(--scene) 88% center/auto 80% no-repeat,
+      #141414;
+  }
+  body[data-wall] nav {
+    background: #0c0c0cbf;
+    padding-inline: 16px;
+    border-radius: 0 0 13px 13px;
+  }
+  body[data-wall] .option {
+    background: #151515e8;
+  }
+  body[data-wall] .option:has(:checked) {
+    background: #241e15f5;
+  }
+  body[data-wall] .option:hover {
+    border-color: var(--g);
+  }
+  body[data-wall] .box {
+    background: #171717f5;
+  }
+  body[data-wall] .toolbar,
+  body[data-wall] header,
+  body[data-wall] h2 {
+    text-shadow: 0 1px 6px #000;
+  }
+  body[data-wall] header .outline {
+    background: #111b;
+  }
+  .studio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .editor {
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .editor h3 {
+    margin: 8px 0;
+  }
+  .editor input[type="color"] {
+    height: 38px;
+    width: 86px;
+    padding: 3px;
+  }
+  .editor input[type="range"] {
+    padding: 0;
+    accent-color: var(--g);
+  }
+  .editor input[type="file"] {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .editor .row {
+    margin: 0;
+  }
+  .brand-upload {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .brand-upload label {
+    flex: 1;
+    min-width: 140px;
+  }
+  .brand-upload img,
+  .sample-head img {
+    max-width: 66px;
+    height: 44px;
+    object-fit: contain;
+  }
+  .brand-upload button {
+    padding: 6px;
+  }
+  .brand-upload [hidden] {
+    display: none;
+  }
+  .modes {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .modes label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 9px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .modes input {
+    width: auto;
+    margin: 0;
+    accent-color: var(--g);
+  }
+  .modes label:has(:checked) {
+    border-color: var(--g);
+    color: var(--g);
+  }
+  .sample-col {
+    position: sticky;
+    top: 25px;
+  }
+  #sample {
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #484848;
+    background: #101010;
+    border-radius: 16px;
+    margin-top: 18px;
+  }
+  .sample-head,
+  .sample-head strong {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .sample-head {
+    justify-content: space-between;
+    padding: 16px 22px;
+    font: italic 30px title;
+  }
+  .cover {
+    padding: 42px 22px;
+    overflow-wrap: anywhere;
+  }
+  .cover h2 {
+    font-size: clamp(30px, 3.3vw, 52px);
+    margin: 10px 0 0;
+  }
+  .sample-list {
+    padding: 22px;
+  }
+  .sample-list .option {
+    margin-bottom: 9px;
+    padding: 12px;
+  }
+  .sample-button {
+    color: #111;
+    background: var(--g);
+    border-radius: 9px;
+    margin-top: 20px;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+  }
+  .stockPhoto {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    background: #111;
+    border-radius: 10px;
+    margin-bottom: 13px;
+  }
+  @media (max-width: 820px) {
+    .studio {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    .sample-col {
+      position: static;
+    }
+    .editor {
+      padding: 14px;
+    }
+    .sample-list {
+      padding: 13px;
+    }
+    body[data-wall] nav {
+      padding-inline: 6px;
+    }
+  }
+}
