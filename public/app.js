@@ -137,41 +137,43 @@ async function api(action, data = {}) {
     if (j.error) throw Error(j.error);
     return j;
   } catch (e) {
-    toast(e.message);
+    if (!location.hostname.endsWith("github.io"))
+      toast(e.message);
     throw e;
   }
 }
+function demoData() {
+  const today = new Date();
+  const localToday = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0"),
+  ].join("-");
+  return {
+    u: null,
+    today: localToday,
+    branches: [{ id: 1, name: "VICIO", address: "Paseo de Vinto 2do piso" }],
+    barbers: [
+      { id: 1, name: "Mateo Cruz", active: true, branch: 1 },
+      { id: 2, name: "Diego Reyes", active: true, branch: 1 },
+      { id: 3, name: "Leo Vargas", active: true, branch: 1 },
+    ],
+    services: [
+      { id: 1, name: "Corte de pelo", minutes: 45, price: 40, active: true, photo: "1.jpg" },
+      { id: 2, name: "Tinte", minutes: 120, price: 250, active: true, photo: "2.jpg" },
+      { id: 3, name: "Limpieza facial", minutes: 60, price: 120, active: true, photo: "3.jpg" },
+    ],
+    appointments: [],
+    receipts: [],
+    products: [],
+    movements: [],
+  };
+}
 async function refresh() {
-  try {
+  if (location.hostname.endsWith("github.io"))
+    D = demoData();
+  else
     D = await api("data", { keys: JSON.parse(localStorage.keysVicio || "[]") });
-  } catch {
-    const today = new Date();
-    const localToday = [
-      today.getFullYear(),
-      String(today.getMonth() + 1).padStart(2, "0"),
-      String(today.getDate()).padStart(2, "0"),
-    ].join("-");
-    D = {
-      u: null,
-      today: localToday,
-      branches: [{ id: 1, name: "VICIO", address: "Paseo de Vinto 2do piso" }],
-      barbers: [
-        { id: 1, name: "Mateo Cruz", active: true, branch: 1 },
-        { id: 2, name: "Diego Reyes", active: true, branch: 1 },
-        { id: 3, name: "Leo Vargas", active: true, branch: 1 },
-      ],
-      services: [
-        { id: 1, name: "Corte de pelo", minutes: 45, price: 40, active: true, photo: "1.jpg" },
-        { id: 2, name: "Tinte", minutes: 120, price: 250, active: true, photo: "2.jpg" },
-        { id: 3, name: "Limpieza facial", minutes: 60, price: 120, active: true, photo: "3.jpg" },
-      ],
-      appointments: [],
-      receipts: [],
-      products: [],
-      movements: [],
-      servicesState: {},
-    };
-  }
   // Adapt only the original example service, never client or staff names.
   for (const item of D.services) adaptRitual(item);
   for (const record of [...D.appointments, ...(D.receipts || [])]) {
@@ -1123,6 +1125,17 @@ function adaptRitual(item) {
   return false;
 }
 async function startShop() {
+  if (location.hostname.endsWith("github.io")) {
+    marca = {
+      nombre: "VICIO",
+      lema: "BARBERÍA & GROOMING",
+      logo: "",
+      mode: "salon",
+      opacity: 28,
+      background: "",
+      color: "#e5bf79",
+    };
+  } else {
   try {
     const stored = await (
       await fetch("./appearance.json", { cache: "no-store" })
@@ -1144,6 +1157,7 @@ async function startShop() {
       marca.logo = config.logo;
   } catch {
     toast("Revisa el nombre y las comillas de public/marca.json.");
+  }
   }
   decorate(document.body, marca);
   document.title = marca.nombre + " — Reservas";
