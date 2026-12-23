@@ -1,0 +1,7 @@
+node_modules/
+*.db*
+accesos.txt
+
+.vicio-local.json
+.vicio-stop-*
+vicio-local.log

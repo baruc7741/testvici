@@ -1,0 +1,26 @@
+VICIO en Windows 10 y 11
+
+1. Instala Node.js 24 LTS. Usa una carpeta propia con permiso de escritura.
+2. Para actualizar una instalación, cierra primero VICIO con Ctrl+C en la
+   ventana anterior y guarda una copia de vicio.db y accesos.txt.
+   Copia Abrir-VICIO.cmd, Detener-VICIO.cmd y vicio-local.cjs junto a server.js.
+3. Abre Abrir-VICIO.cmd con doble clic. La primera instalación requiere internet.
+   Espera unos segundos. El navegador se abre en http://localhost:3000.
+   La ventana de inicio se cierra sola. No utilices también el iniciador anterior.
+4. Puedes cerrar el navegador. Para regresar abre la misma dirección.
+   Para apagar el servidor usa Detener-VICIO.cmd desde la misma carpeta.
+   Al cerrar sesión de Windows o apagar la PC se detendrá el servidor.
+
+Inicio opcional al entrar en Windows, sin abrir el navegador
+Pulsa Windows + R, escribe shell:startup y presiona Enter. Crea en esa carpeta
+un acceso directo a Abrir-VICIO.cmd. En Propiedades del acceso directo,
+agrega un espacio y auto al final de Destino, fuera de las comillas.
+Ejemplo de destino
+"C:\VICIO\Abrir-VICIO.cmd" auto
+Elige Ejecutar minimizada si lo prefieres. Para desactivarlo elimina solo
+el acceso directo de la carpeta de inicio. No muevas los archivos originales.
+
+Si hay errores revisa vicio-local.log y verifica que el puerto 3000 esté libre.
+El modo local conserva la configuración de red del servidor original. En redes
+públicas, bloquea las conexiones entrantes de Node.js con el firewall de Windows.
+Este iniciador no instala un servicio ni publica la aplicación en internet.

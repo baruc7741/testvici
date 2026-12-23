@@ -1,0 +1,10 @@
+CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT, login TEXT UNIQUE, hash TEXT, role TEXT CHECK(role IN ('admin','barber','client')), active INTEGER DEFAULT 1, days TEXT DEFAULT '1234567', start INTEGER DEFAULT 540, end INTEGER DEFAULT 1200, rate INTEGER DEFAULT 40);
+CREATE TABLE sessions(token TEXT PRIMARY KEY, user INTEGER REFERENCES users, expires INTEGER);
+CREATE TABLE services(id INTEGER PRIMARY KEY,name TEXT,price INTEGER,minutes INTEGER,cut INTEGER DEFAULT 1,active INTEGER DEFAULT 1);
+INSERT INTO services(name,price,minutes) VALUES ('Corte clásico',250,30),('Fade',300,45),('Perfilado de barba',180,30),('Corte + barba',400,60),('Ritual VICIO',550,90);
+UPDATE services SET cut=0 WHERE id=3;
+CREATE TABLE appointments(id INTEGER PRIMARY KEY, barber INTEGER REFERENCES users, client INTEGER REFERENCES users, service INTEGER REFERENCES services, day TEXT,start INTEGER,end INTEGER,name TEXT,phone TEXT,status TEXT DEFAULT 'Pendiente',price INTEGER,rate INTEGER,title TEXT,cut INTEGER,secret TEXT UNIQUE,CHECK(start<end));
+CREATE INDEX schedule ON appointments(barber,day);
+CREATE TABLE products(id INTEGER PRIMARY KEY,name TEXT,stock INTEGER CHECK(stock>=0),minimum INTEGER,price INTEGER);
+INSERT INTO products(name,stock,minimum,price) VALUES ('Pomada mate',12,4,280),('Aceite para barba',2,3,220),('Navajas',50,10,15);
+CREATE TABLE movements(id INTEGER PRIMARY KEY,product INTEGER REFERENCES products,day TEXT,kind TEXT,qty INTEGER,total INTEGER);
