@@ -1,7 +1,7 @@
-const presets = { salon: "/salon.jpg", tools: "/5.jpg" };
+const presets = { salon: "./salon.jpg", tools: "./5.jpg" };
 let draft;
 function assetPath(value) {
-  return !value ? "" : value.startsWith("data:") ? value : "/" + value;
+  return !value ? "" : value.startsWith("data:") ? value : "./" + value;
 }
 function decorate(el, brand) {
   const src =
