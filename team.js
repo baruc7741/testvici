@@ -3,7 +3,11 @@ const keyForSale = () =>
   Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");
 function portrait(x, fallback = "") {
   return x.photo
-    ? '<img class="portrait" alt="" src="/photos/' + esc(x.photo) + '">'
+    ? '<img class="portrait" alt="" src="' +
+        (x.photo.startsWith("photo:")
+          ? "./photos/" + esc(x.photo.slice(6))
+          : "./" + esc(x.photo)) +
+        '">'
     : fallback;
 }
 function upload(x) {
