@@ -33,10 +33,27 @@ const pad = (n) => String(n).padStart(2, "0"),
   time = (n) => pad(Math.floor(n / 60)) + ":" + pad(n % 60),
   shift = (date, n) =>
     new Date(Date.parse(date) + 86400000 * n).toISOString().slice(0, 10);
+const boliviaToday = () => {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/La_Paz",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    })
+      .formatToParts(new Date())
+      .map(({ type, value }) => [type, value]),
+  );
+  return `${parts.year}-${parts.month}-${parts.day}`;
+};
 const fmt = (
   day,
   opts = { weekday: "short", day: "numeric", month: "short" },
-) => new Date(day + "T12:00").toLocaleDateString("es-MX", opts);
+) =>
+  new Date(day + "T12:00:00Z").toLocaleDateString("es-BO", {
+    ...opts,
+    timeZone: "America/La_Paz",
+  });
 const money = (n) =>
     "Bs " +
     n.toLocaleString("es-BO", {
@@ -143,15 +160,9 @@ async function api(action, data = {}) {
   }
 }
 function demoData() {
-  const today = new Date();
-  const localToday = [
-    today.getFullYear(),
-    String(today.getMonth() + 1).padStart(2, "0"),
-    String(today.getDate()).padStart(2, "0"),
-  ].join("-");
   return {
     u: null,
-    today: localToday,
+    today: boliviaToday(),
     branches: [{ id: 1, name: "VICIO", address: "Paseo de Vinto 2do piso" }],
     barbers: [
       { id: 1, name: "Mateo Cruz", active: true, branch: 1 },
@@ -362,7 +373,7 @@ function booking() {
           i ? "" : "chosen",
         );
       }).join("") +
-      "</div><p>Hora de Ciudad de México · Los horarios tachados no están disponibles.</p><div class=slots>Consultando…</div>"
+      "</div><p>Hora de Bolivia (BOT) · Los horarios tachados no están disponibles.</p><div class=slots>Consultando…</div>"
     );
   return (
     html +
