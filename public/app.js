@@ -128,7 +128,7 @@ function toast(msg) {
 }
 async function api(action, data = {}) {
   try {
-    let r = await fetch("/api", {
+    let r = await fetch("./api", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, action }),
@@ -1096,11 +1096,11 @@ function adaptRitual(item) {
 async function startShop() {
   try {
     const stored = await (
-      await fetch("/appearance.json", { cache: "no-store" })
+      await fetch("./appearance.json", { cache: "no-store" })
     ).json();
     const config =
       stored ||
-      (await (await fetch("/marca.json", { cache: "no-store" })).json());
+      (await (await fetch("./marca.json", { cache: "no-store" })).json());
     if (stored) marca = stored;
     if (
       typeof config.nombre !== "string" ||
