@@ -90,6 +90,6 @@ vicio/
 
 ## 6. Decisiones y límites
 
-Demo con dos sedes y hora de Ciudad de México, con precios enteros en bolivianos (Bs, BOB), turnos iniciales de 09 a 20 todos los días, intervalos de 15 minutos y comisión inicial del 40 %. El seed incluye tres barberos, nueve servicios y cinco productos. Las cifras financieras comienzan en cero. Confirmación en pantalla. No hay mensajería externa ni cobros en línea.
+Demo con dos sedes y hora de Bolivia (America/La_Paz, BOT), con precios enteros en bolivianos (Bs, BOB), turnos iniciales de 09 a 20 todos los días, intervalos de 15 minutos y comisión inicial del 40 %. El seed incluye tres barberos, nueve servicios y cinco productos. Las cifras financieras comienzan en cero. Confirmación en pantalla. No hay mensajería externa ni cobros en línea.
 
 Para uso público configura HTTPS, almacenamiento persistente, copias de seguridad, rotación de credenciales y recuperación de cuentas. Revisa el tratamiento de datos personales, los límites de solicitudes y la protección frente a reservas automatizadas. El servidor usa SQLite local y consultas periódicas. Para varias réplicas conviene migrar la exclusión de intervalos a PostgreSQL.

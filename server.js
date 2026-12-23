@@ -13,16 +13,22 @@ function hash(p, s = token()) {
   return s + ":" + crypto.scryptSync(p, s, 64).toString("hex");
 }
 function now() {
-  let d = new Date(
-    new Date().toLocaleString("en-US", { timeZone: "America/La_Paz" }),
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/La_Paz",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(new Date())
+      .map(({ type, value }) => [type, value]),
   );
   return {
-    today: [
-      d.getFullYear(),
-      String(d.getMonth() + 1).padStart(2, "0"),
-      String(d.getDate()).padStart(2, "0"),
-    ].join("-"),
-    minute: d.getHours() * 60 + d.getMinutes(),
+    today: `${parts.year}-${parts.month}-${parts.day}`,
+    minute: Number(parts.hour) * 60 + Number(parts.minute),
   };
 }
 if (!one("select 1 from sqlite_master where name='users'")) {
